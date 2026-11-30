@@ -15,6 +15,13 @@ namespace C50_GSatTue_OOP01.Smart_Delivery_Management_System
        private int buildingNumber;
         public DeliveryAddress() { }
 
+        public DeliveryAddress(string city, string street, int buildingNumber)
+        {
+            City = city;
+            Street = street;
+            BuildingNumber = buildingNumber;
+        }
+
 
         public override string ToString()
         {

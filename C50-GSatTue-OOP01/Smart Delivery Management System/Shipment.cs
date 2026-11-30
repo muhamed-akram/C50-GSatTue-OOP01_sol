@@ -8,7 +8,7 @@ namespace C50_GSatTue_OOP01.Smart_Delivery_Management_System
     {
         private string trackingCode;
         private string description;
-        private float weight;
+        private double weight;
         private decimal deliveryFees;
 
         #region Constructors
@@ -21,7 +21,7 @@ namespace C50_GSatTue_OOP01.Smart_Delivery_Management_System
              DeliveryAddress Destination = new DeliveryAddress(); //i don't know if this correct to put Destination defult value?
         }
 
-        public Shipment(string trackingCode, string description, float weight,
+        public Shipment(string trackingCode, string description, double weight,
                         decimal deliveryFee,DeliveryAddress destination) 
         {
             TrackingCode = trackingCode;
@@ -52,7 +52,7 @@ namespace C50_GSatTue_OOP01.Smart_Delivery_Management_System
 
               set => description = string.IsNullOrWhiteSpace(value) ? description : value;   
         }
-        public float Weight
+        public double Weight
         {
             set
             {

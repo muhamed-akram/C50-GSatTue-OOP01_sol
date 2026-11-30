@@ -1,4 +1,5 @@
 ﻿using C50_GSatTue_OOP01.Smart_Delivery_Management_System;
+
 namespace C50_GSatTue_OOP01
 {
 
@@ -41,40 +42,110 @@ namespace C50_GSatTue_OOP01
         static void Main(string[] args)
         {
             #region 1. Create a DeliveryAddress struct with:
-           // DeliveryAddress deliveryAddress = new DeliveryAddress();
-           // Console.WriteLine("Enter your City Name");
+            // DeliveryAddress deliveryAddress = new DeliveryAddress();
+            // Console.WriteLine("Enter your City Name");
 
-           //string? x =  Console.ReadLine();
-           // deliveryAddress.City = x!;
+            //string? x =  Console.ReadLine();
+            // deliveryAddress.City = x!;
 
-           // Console.WriteLine("Enter your Street Name");
-           // x= Console.ReadLine();
+            // Console.WriteLine("Enter your Street Name");
+            // x= Console.ReadLine();
 
-           // deliveryAddress.Street = x!;
+            // deliveryAddress.Street = x!;
 
-           // Console.WriteLine("Enter your Building Number");
+            // Console.WriteLine("Enter your Building Number");
 
-           // bool b = int.TryParse(Console.ReadLine(), out int result);
+            // bool b = int.TryParse(Console.ReadLine(), out int result);
 
-           // deliveryAddress.BuildingNumber = result;
-           // Console.WriteLine(deliveryAddress);
+            // deliveryAddress.BuildingNumber = result;
+            // Console.WriteLine(deliveryAddress);
 
-           // DeliveryAddress copy = new DeliveryAddress();
-           //     copy = deliveryAddress;
+            // DeliveryAddress copy = new DeliveryAddress();
+            //     copy = deliveryAddress;
 
 
-           // Console.WriteLine("*******Before change*********");
-           // Console.WriteLine(deliveryAddress + "\n" + copy);
+            // Console.WriteLine("*******Before change*********");
+            // Console.WriteLine(deliveryAddress + "\n" + copy);
 
-           // copy.City = "Tanta";
-           // copy.Street = "tahrir";
-           // copy.BuildingNumber = 3;
+            // copy.City = "Tanta";
+            // copy.Street = "tahrir";
+            // copy.BuildingNumber = 3;
 
-           // Console.WriteLine("********After********");
-           // Console.WriteLine(deliveryAddress+"\n" + copy);
+            // Console.WriteLine("********After********");
+            // Console.WriteLine(deliveryAddress+"\n" + copy);
 
             #endregion
 
+
+            #region Question6
+            // a) Create a DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter();
+
+            // b + c) Read 3 shipments and add them
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"\n--- Shipment {i + 1} ---");
+
+                Console.Write("Tracking code: ");
+                string code = Console.ReadLine()!;
+
+                Console.Write("Description: ");
+                string desc = Console.ReadLine()!;
+
+                Console.Write("Weight: ");
+                double.TryParse(Console.ReadLine(), out double weight);
+
+                Console.Write("Delivery fee: ");
+                decimal.TryParse(Console.ReadLine(), out decimal fee);
+
+                Console.Write("City: ");
+                string city = Console.ReadLine()!;
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine()!;
+
+                Console.Write("Building number: ");
+                int.TryParse(Console.ReadLine(), out int building);
+
+                DeliveryAddress address = new DeliveryAddress(city, street, building);
+                Shipment shipment = new Shipment(code, desc, weight, fee, address);
+
+                if (!center.AddShipment(shipment))
+                    Console.WriteLine("Delivery center is full!");
+            }
+
+            // d) Print the 3 shipments
+            Console.WriteLine("\n===== All Shipments =====");
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine(center.GetShipment(i));
+                Console.WriteLine();
+            }
+
+            // e + f + g) Search by tracking code
+            Console.Write("Enter tracking code to search: ");
+            string searchCode = Console.ReadLine()!;
+
+            Shipment found = center.FindByTrackingCode(searchCode);
+
+            if (found.TrackingCode == null)
+                Console.WriteLine("Shipment not found.");
+            else
+                Console.WriteLine(found);
+
+            // h) DeliveryAddress struct copy behavior
+            Console.WriteLine("\n===== Struct Copy Demo =====");
+            DeliveryAddress original = new DeliveryAddress("Cairo", "Nasr St", 10);
+            DeliveryAddress copy = original;  
+
+            copy.City = "Tanta";
+            copy.Street = "Tahrir";
+            copy.BuildingNumber = 3;
+
+            Console.WriteLine("Original:\n" + original);
+            Console.WriteLine("\nCopy:\n" + copy);
+           
+            #endregion
         }
     }
 }
