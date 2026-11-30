@@ -1,4 +1,5 @@
-﻿namespace C50_GSatTue_OOP01
+﻿using C50_GSatTue_OOP01.Smart_Delivery_Management_System;
+namespace C50_GSatTue_OOP01
 {
 
     #region Part 01 : Theoretical Questions
@@ -39,7 +40,41 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            #region 1. Create a DeliveryAddress struct with:
+           // DeliveryAddress deliveryAddress = new DeliveryAddress();
+           // Console.WriteLine("Enter your City Name");
+
+           //string? x =  Console.ReadLine();
+           // deliveryAddress.City = x!;
+
+           // Console.WriteLine("Enter your Street Name");
+           // x= Console.ReadLine();
+
+           // deliveryAddress.Street = x!;
+
+           // Console.WriteLine("Enter your Building Number");
+
+           // bool b = int.TryParse(Console.ReadLine(), out int result);
+
+           // deliveryAddress.BuildingNumber = result;
+           // Console.WriteLine(deliveryAddress);
+
+           // DeliveryAddress copy = new DeliveryAddress();
+           //     copy = deliveryAddress;
+
+
+           // Console.WriteLine("*******Before change*********");
+           // Console.WriteLine(deliveryAddress + "\n" + copy);
+
+           // copy.City = "Tanta";
+           // copy.Street = "tahrir";
+           // copy.BuildingNumber = 3;
+
+           // Console.WriteLine("********After********");
+           // Console.WriteLine(deliveryAddress+"\n" + copy);
+
+            #endregion
+
         }
     }
 }
